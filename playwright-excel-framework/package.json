@@ -1,0 +1,32 @@
+{
+  "name": "playwright-excel-framework",
+  "version": "1.0.0",
+  "description": "Framework de automatización web con Playwright y carga de datos desde Excel",
+  "main": "index.js",
+  "scripts": {
+    "prueba": "playwright test",
+    "prueba:headed": "playwright test --headed",
+    "prueba:report": "playwright show-report",
+    "prueba:chromium": "playwright test --project=chromium --headed",
+    "prueba:chromium-saucedemo": "playwright test --project=chromium --headed tests/purchase.spec.js",
+    "prueba:chromium-saucedemo-debug": "playwright test --project=chromium --debug --headed tests/purchase.spec.js",
+    "prueba:chromium-saucedemo-ui": "playwright test --project=chromium --ui --headed tests/purchase.spec.js",
+    "prueba:firefox": "playwright test --project=firefox --headed tests/purchase.spec.js",
+    "prueba:chromium-api": "playwright test --project=chromium tests/api.spec.js"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "excel",
+    "testing",
+    "javascript"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.44.0"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

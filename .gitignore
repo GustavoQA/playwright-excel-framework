@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+package-lock.json
+
+# Reportes y resultados de Playwright
+playwright-report/
+test-results/
+screenshots/
+
+# Reportes y resultados de Allure
+allure-results/
+allure-report/
+
+# Configuración local de Agentes IDE
+.agents/
+skills-lock.json
+
+# Archivos de entorno y temporales
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,39 @@
+{
+  "name": "playwright-excel-framework",
+  "version": "1.0.0",
+  "description": "Framework de automatización web con Playwright y carga de datos desde Excel",
+  "main": "index.js",
+  "scripts": {
+    "prueba": "playwright test",
+    "prueba:headed": "playwright test --headed",
+    "prueba:report": "playwright show-report",
+    "prueba:chromium": "playwright test --project=chromium --headed",
+    "prueba:chromium-saucedemo": "playwright test --project=chromium --headed tests/purchase.spec.js",
+    "prueba:chromium-saucedemo-debug": "playwright test --project=chromium --debug --headed tests/purchase.spec.js",
+    "prueba:chromium-saucedemo-ui": "playwright test --project=chromium --ui --headed tests/purchase.spec.js",
+    "prueba:firefox": "playwright test --project=firefox --headed tests/purchase.spec.js",
+    "prueba:chromium-api": "playwright test --project=chromium tests/api.spec.js",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:clear": "node -e \"require('fs').rmSync('allure-results', { recursive: true, force: true })\"",
+    "prueba:regresion": "playwright test --project=chromium --grep @regresion --headed",
+    "prueba:completa": "node -e \"const cp = require('child_process'); cp.execSync('npm run allure:clear', {stdio: 'inherit'}); try { cp.execSync('npm run prueba:regresion', {stdio: 'inherit'}); } catch(e) {} cp.execSync('npm run allure:generate', {stdio: 'inherit'});\""
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "excel",
+    "testing",
+    "javascript"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "allure-commandline": "^2.42.1",
+    "allure-playwright": "^3.10.0"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}
