@@ -1,6 +1,6 @@
 # Playwright + Excel Automation Framework 🚀
 
-Este es un framework de automatización web construido con **Playwright** y **JavaScript**, diseñado bajo el patrón **Page Object Model (POM)** y preparado para la **Ingesta de Datos desde Excel** (Data-Driven Testing).
+Este es un framework de automatización web construido Por Gustavo Alvaro con **Playwright** y **JavaScript**, diseñado bajo el patrón **Page Object Model (POM)** y preparado para la **Ingesta de Datos desde Excel** (Data-Driven Testing).
 
 ## 📁 Estructura del Framework
 
@@ -91,3 +91,5 @@ module.exports = InventoryPage;
 
 ### 3. Crear Nuevas Pruebas
 Crea un archivo en la carpeta `tests/` (por ejemplo, `checkout.spec.js`) importando tu nueva página y cargando datos de su respectivo archivo Excel.
+
+Gracias By Gustavo Alvaro
