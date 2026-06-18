@@ -4,6 +4,21 @@ on:
     branches: [ master ]
   pull_request:
     branches: [ master ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag del test a ejecutar (ej: @regresion, @api, @smoke)'
+        required: true
+        default: '@regresion'
+      project:
+        description: 'Navegador para ejecutar las pruebas'
+        required: true
+        default: 'chromium'
+        type: choice
+        options:
+          - chromium
+          - firefox
+          - webkit
 jobs:
   test:
     timeout-minutes: 60
@@ -19,7 +34,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npm run prueba:regresion:ci
+      run: npx playwright test --project=${{ github.event.inputs.project || 'chromium' }} --grep "${{ github.event.inputs.tag || '@regresion' }}"
     - name: Generate Allure Report
       run: npm run allure:generate
       if: always()
